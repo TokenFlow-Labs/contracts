@@ -1,28 +1,36 @@
 # TokenFlow Contracts
 
-TokenFlow Protocol 链上合约实现。
+Smart contract implementation for [TokenFlow Protocol](https://github.com/TokenFlow-Labs).
 
-## Phase 1 合约
+## Phase 1 Contracts
 
-| 合约 | 说明 |
-|------|------|
-| **Vault** | 用户稳定币托管合约 — 充值、提现、余额查询 |
-| **Settlement** | 结算合约 — 凭证验证、批量转账 |
+| Contract | Description |
+|----------|-------------|
+| **Vault** | Stablecoin custody contract — deposit, withdraw, balance query |
+| **Settlement** | Settlement contract — receipt verification, batch transfer |
 
-## Phase 2 合约（规划中）
+## Phase 2 Contracts (Planned)
 
-| 合约 | 说明 |
-|------|------|
-| **Pricing Engine** | 动态定价引擎 — 根据利用率计算实时价格 |
+| Contract | Description |
+|----------|-------------|
+| **Pricing Engine** | Dynamic pricing engine — compute real-time price from utilization |
 
-## 技术栈
+## Tech Stack
 
 - Solidity ^0.8.x
-- Foundry（构建、测试、部署）
-- OpenZeppelin（安全基础库）
+- Foundry (build, test, deploy)
+- OpenZeppelin (security base library)
 
-## 安全原则
+## Security Principles
 
-- Vault：用户资金仅用户本人可提取，供应商只能通过 Settlement 结算获得付款
-- Settlement：每笔结算需验证供应商签名与价格一致性
-- 所有合约升级需经时间锁（≥ 48h）
+- **Vault**: Only the user can withdraw their own balance; providers can only receive payment through Settlement
+- **Settlement**: Every settlement verifies provider signature and price consistency
+- **Timelock**: All contract upgrades require a timelock (≥ 48h)
+
+## Related Repositories
+
+| Repository | Description |
+|------------|-------------|
+| [spec](https://github.com/TokenFlow-Labs/spec) | Protocol specification & interface definitions |
+| [gateway](https://github.com/TokenFlow-Labs/gateway) | Provider gateway |
+| [sdk](https://github.com/TokenFlow-Labs/sdk) | User SDK |
